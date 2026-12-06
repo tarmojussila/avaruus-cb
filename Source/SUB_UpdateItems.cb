@@ -373,6 +373,8 @@ UpdateItems:
         // Update item lifespan, rotation and flicker state.
         // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         
+        If iItem\frameChangeTimer=0 Then iItem\frameChangeTimer=Timer() : iItem\lifespanTimer=Timer() : iItem\flickerTimer=Timer()
+
         // How fast does the item appear to rotate.
         If Timer()>iItem\frameChangeTimer+50 And gamePaused=False
             iItem\frame = iItem\frame + 1

@@ -67,6 +67,7 @@ Dim pointerSpeed : pointerSpeed=500
 Dim isPointerMoving : isPointerMoving=False
 Dim isInputHit : isInputHit=False
 Dim wasGamepadInputHit : wasGamepadInputHit=False
+Dim pressed : pressed=Timer()
 
 Dim arenaBorders : arenaBorders=False // FALSE = Fly-through borders. TRUE = Cannot cross borders.
 Dim craftCollision : craftCollision=ON // OFF = No craft collision. ON = Crafts collide with each other.
@@ -155,6 +156,11 @@ Dim explosionInactive(playerAmount)
 Dim thrustInput# : thrustInput# = 0.0
 Dim reverseInput# : reverseInput# = 0.0
 
+For i = 1 To playerAmount
+    craftCollisionTimer(i)=Timer()
+    showItemName(i)=Timer()
+Next i
+
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 // Item variables.
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -189,6 +195,7 @@ Dim shieldPart(16)
 Dim shieldAngle(16)
 Dim shieldX(16)
 Dim shieldY(16)
+Dim shieldRotationSpeed : shieldRotationSpeed=Timer()
 
 Dim weaponActive(6)
 Dim toolActive(6)

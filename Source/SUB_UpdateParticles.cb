@@ -34,6 +34,7 @@ UpdateParticles:
             iPart\y=sh+10
         EndIf
         
+        If iPart\frameChangeTimer=0 Then iPart\frameChangeTimer=Timer()
         If Timer()>iPart\frameChangeTimer+iPart\frameChangeSpeed And gamePaused=False Then
             If partFrameDirection=0 Then
                 iPart\frame=iPart\frame-1

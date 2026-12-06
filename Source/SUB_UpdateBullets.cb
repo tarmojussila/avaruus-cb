@@ -211,6 +211,7 @@ UpdateBullets:
     
         // Only Mine: How fast does the 'bullet' item appear to rotate.
         If iBullet\category = 3 Then
+            If iBullet\frameChangeTimer=0 Then iBullet\frameChangeTimer=Timer()
             If Timer()>iBullet\frameChangeTimer+50 And gamePaused=False Then
                 iBullet\frame = iBullet\frame + 1
                 iBullet\frameChangeTimer = Timer()
