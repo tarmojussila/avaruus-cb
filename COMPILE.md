@@ -15,7 +15,8 @@ above).
 CHECK
 ----------------------------------------------------------------
 
-To check the syntax of the source code you can run the check from inside the CoolBasic Editor.
+To check the syntax of the source code you can run the
+check from inside the CoolBasic Editor.
 
 1. Open the "AVA_Main.cb" file in the CoolBasic Editor
 2. Check syntax with the "Check Syntax" menu button (or by
