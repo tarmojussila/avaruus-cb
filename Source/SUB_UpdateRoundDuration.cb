@@ -10,7 +10,7 @@ UpdateRoundDuration:
             roundDurationTimer=Timer()
         EndIf
         
-        If displayRoundDuration=True Or gamePaused=True Then // Display round time during the game.
+        If gamePaused=True Then // Display round time when the game is paused.
             DrawTimerDigit(roundDuration,sw-77,50+(clampedPosY*0.5),digits_large,3,20,menu_colon)
         EndIf
         
