@@ -77,6 +77,9 @@ UpdateCrafts:
             Next i
         EndIf
         
+        // Shield rotation (same for every craft).
+        If gamePaused=False Then shieldRotation# = WrapAngle(shieldRotation# + DgrPerSec(60))
+        
         // Update crafts.
         For i = 1 To playerAmount
         

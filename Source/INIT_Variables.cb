@@ -195,7 +195,7 @@ Dim shieldPart(16)
 Dim shieldAngle(16)
 Dim shieldX(16)
 Dim shieldY(16)
-Dim shieldRotationSpeed : shieldRotationSpeed=Timer()
+Dim shieldRotation# : shieldRotation# = 0.0
 
 Dim weaponActive(6)
 Dim toolActive(6)

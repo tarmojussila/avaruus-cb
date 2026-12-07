@@ -5,16 +5,12 @@ ItemUsage:
     
     // Shield active in craft.
     If craftShieldActive(i)=True
-        If Timer()>shieldRotationSpeed+1
-            If gamePaused=False Then rotationSpeed+1
-            shieldRotationSpeed=Timer()
-        EndIf
         For n = 1 To 16
             If gamePaused=False
                 If n=<8
-                    shieldAngle(n) = n*45+rotationSpeed
+                    shieldAngle(n) = n*45+shieldRotation#
                 Else
-                    shieldAngle(n) = n*45+rotationSpeed*-1
+                    shieldAngle(n) = n*45-shieldRotation#
                 EndIf
                 shieldX(n) = craftX(i) + Cos(shieldAngle(n))*40
                 shieldY(n) = craftY(i) + Sin(shieldAngle(n))*40
