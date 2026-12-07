@@ -160,7 +160,7 @@ UpdateBullets:
         For iItem.ITEM = Each ITEM
         
             If Distance(iItem\x, iItem\y, iBullet\x, iBullet\y)<=(20.0+iBullet\size) Then
-                If iItem\id=12 Or (iItem\id=>14 And iItem\id=<17) And iItem\lifespan>0 Then // If object is fruit or whiskey.
+                If (iItem\id=12 Or (iItem\id=>14 And iItem\id=<17)) And iItem\lifespan>0 Then // If object is fruit or whiskey.
                     For i = 1 To Rand(3,5)
                         newPart.PARTICLE = New(PARTICLE)
                         If iItem\id=12 Then

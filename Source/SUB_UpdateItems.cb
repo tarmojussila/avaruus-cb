@@ -201,12 +201,12 @@ UpdateItems:
             itemPosY = Rand(30,sh-30)
             
             // Check if craft is too close.
-            For i=1 To playerAmount
-                If Distance(itemPosX, itemPosY, craftX(i), craftY(i))<=70 And craftArmor(i)>0 Then
+            For j=1 To playerAmount
+                If Distance(itemPosX, itemPosY, craftX(j), craftY(j))<=70 And craftArmor(j)>0 Then
                     itemCreation=False
                     Exit
                 EndIf
-            Next i
+            Next j
             
             // Check if existing item is too close.
             If itemCreation=True Then
@@ -316,7 +316,7 @@ UpdateItems:
         
         If explodeItems=True Then
         
-            If iItem\id=12 Or (iItem\id=>14 And iItem\id=<17) And iItem\lifespan>0 Then // If object is fruit or whiskey.
+            If (iItem\id=12 Or (iItem\id=>14 And iItem\id=<17)) And iItem\lifespan>0 Then // If object is fruit or whiskey.
                 For i = 1 To Rand(3,5)
                     newPart.PARTICLE = New(PARTICLE)
                     If iItem\id=12
