@@ -163,6 +163,7 @@ item_melon          = LoadAnimImage ("Data\Gfx\item_melon.png"          ,32,32,0
 item_banana         = LoadAnimImage ("Data\Gfx\item_banana.png"         ,32,32,0,24)
 item_pineapple      = LoadAnimImage ("Data\Gfx\item_pineapple.png"      ,32,32,0,24)
 item_eggplant       = LoadAnimImage ("Data\Gfx\item_eggplant.png"       ,32,32,0,24)
+item_crate          = LoadAnimImage ("Data\Gfx\item_crate.png"          ,32,32,0,24)
 
 part_banana         = LoadAnimImage ("Data\Gfx\part_banana.png"         ,32,32,0,24)
 part_melon          = LoadAnimImage ("Data\Gfx\part_melon.png"          ,32,32,0,24)

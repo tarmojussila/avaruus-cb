@@ -11,7 +11,7 @@ ItemPickup:
                     
                     // Crate picked up. Randomize content on pickup.
                     If iItem\id=18 Then
-                        iItem\id=Rand(0,11) // Change item id to random item.
+                        iItem\id=Rand(0,10) // Change item id to random item.
                     EndIf
                     
                     // When any item is collected, add it to statistics.

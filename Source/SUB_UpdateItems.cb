@@ -9,7 +9,7 @@ UpdateItems:
     // Every five seconds it is possible for new item to be created if max amount is not reached.
     If Timer()>itemFreqTimer+500 And itemAmount<roundMaxItemAmount And playersAlive>1 And gamePaused=False And gameActive=True Then
 
-        randItem = Rand(0,17) // Randomize which item.
+        randItem = Rand(0,18) // Randomize which item (18 = crate).
         
         // Get chances for each item type depending on setting.
         weaponChance = (weaponBarAmount * 100) / 5 // Always 20-100.
@@ -38,7 +38,7 @@ UpdateItems:
                 If randItem-11=i And otherActive(i)=False Then itemCreation=False : isItemAvailable=False // Do not spawn if disabled.
             Next i
         ElseIf randItem=>18 // Crate.
-            itemChance = (weaponChance + toolChance + otherChance) / 3
+            itemChance = (weaponChance + toolChance) / 2
         EndIf
         
         // Check spawning state based on rarity setting.
@@ -55,7 +55,7 @@ UpdateItems:
         
         // Special check for RARE items that should not spawn so often.
         If itemCreation=True
-            If randItem=4 Or randItem=12 Or randItem=10 Or randItem=11 Or randItem=13 Or randItem=5 Or randItem=9 Then // RARE: Spreader (4), Whiskey (12), Paint (10), Time (11), Shocker (13), Mine (5), Magnet (9).
+            If randItem=4 Or randItem=12 Or randItem=10 Or randItem=11 Or randItem=13 Or randItem=5 Or randItem=9 Or randItem=18 Then // RARE: Spreader (4), Whiskey (12), Paint (10), Time (11), Shocker (13), Mine (5), Magnet (9), Crate (18).
                 randomVariance=Rand(0,100)
                 If randomVariance<50 Then itemCreation=False // 50% chance to spawn RARE item.
             EndIf
