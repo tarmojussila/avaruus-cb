@@ -11,7 +11,11 @@ ItemPickup:
                     
                     // Crate picked up. Randomize content on pickup.
                     If iItem\id=18 Then
-                        iItem\id=Rand(0,10) // Change item id to random item.
+                        iItem\id=Rand(0,11) // Change item id to random item.
+                        For j=1 To 6
+                            If iItem\id+1=j And weaponActive(j)=False Then iItem\id=Rand(14,17) // Fruit instead of disabled item.
+                            If iItem\id-5=j And toolActive(j)=False Then iItem\id=Rand(14,17) // Fruit instead of disabled item.
+                        Next j
                     EndIf
                     
                     // When any item is collected, add it to statistics.

@@ -39,6 +39,10 @@ UpdateItems:
             Next i
         ElseIf randItem=>18 // Crate.
             itemChance = (weaponChance + toolChance) / 2
+            itemCreation=False : isItemAvailable=False // Do not spawn if all weapons and tools are disabled.
+            For i=1 To 6
+                If weaponActive(i)=True Or toolActive(i)=True Then itemCreation=True : isItemAvailable=True
+            Next i
         EndIf
         
         // Check spawning state based on rarity setting.
