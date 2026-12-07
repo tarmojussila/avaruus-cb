@@ -60,13 +60,15 @@ If FileExists("Data\Statistics.dat")=True And IsDirectory("Data\Statistics.dat")
 Else // If statistics file doesn't exist (or it is a folder) create one.
 
     // Create statistics file.
-    f=OpenToWrite("Data\Statistics.dat")
+    If IsDirectory("Data\Statistics.dat")=False Then
+        f=OpenToWrite("Data\Statistics.dat")
     
-        // Write default values in file.
-        WriteLine f,0 // totalRoundsPlayed.
-        WriteLine f,0 // totalPlayTime.
+            // Write default values in file.
+            WriteLine f,0 // totalRoundsPlayed.
+            WriteLine f,0 // totalPlayTime.
  
-    CloseFile f
+        CloseFile f
+    EndIf
     
     totalRoundsPlayed=0
     totalPlayTime=0

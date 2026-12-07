@@ -564,25 +564,27 @@ SaveStatistics:
         totalPlayTime=totalPlayTime+roundDuration
 
         // Save statistics.
-        f=OpenToWrite("Data\Statistics.dat")
+        If IsDirectory("Data\Statistics.dat")=False Then
+            f=OpenToWrite("Data\Statistics.dat")
         
-            WriteLine f,totalRoundsPlayed
-            WriteLine f,totalPlayTime
+                WriteLine f,totalRoundsPlayed
+                WriteLine f,totalPlayTime
             
-            For i=1 To topListAmount
-                WriteLine f,topName(i)
-                WriteLine f,topColor(i)
-                WriteLine f,topWins(i)
-                WriteLine f,topLosses(i)
-                WriteLine f,topAccuracy(i)
-                For j=1 To 2
-                    WriteLine f,topEnemyName(j,i)
-                    WriteLine f,topEnemyWins(j,i)
-                    WriteLine f,topEnemyLosses(j,i)
-                Next j
-            Next i
+                For i=1 To topListAmount
+                    WriteLine f,topName(i)
+                    WriteLine f,topColor(i)
+                    WriteLine f,topWins(i)
+                    WriteLine f,topLosses(i)
+                    WriteLine f,topAccuracy(i)
+                    For j=1 To 2
+                        WriteLine f,topEnemyName(j,i)
+                        WriteLine f,topEnemyWins(j,i)
+                        WriteLine f,topEnemyLosses(j,i)
+                    Next j
+                Next i
             
-        CloseFile f
+            CloseFile f
+        EndIf
         
         currentRoundStatsSaved=True
     

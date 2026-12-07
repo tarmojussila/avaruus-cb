@@ -96,25 +96,27 @@ If FileExists("Data\Settings.dat")=True And IsDirectory("Data\Settings.dat")=Fal
 Else // If settings file doesn't exist (or it is a folder) create one.
 
     // Create settings file.
-    f=OpenToWrite("Data\Settings.dat")
+    If IsDirectory("Data\Settings.dat")=False Then
+        f=OpenToWrite("Data\Settings.dat")
     
-        // Write default values in file.
-        WriteLine f,1       // musicEnabled.
-        WriteLine f,1       // soundEnabled.
-        WriteLine f,3       // musicBarAmount.
-        WriteLine f,5       // soundBarAmount.
-        WriteLine f,0       // vsyncSetting.
-        WriteLine f,0       // limitFrameRateIndex.
+            // Write default values in file.
+            WriteLine f,1       // musicEnabled.
+            WriteLine f,1       // soundEnabled.
+            WriteLine f,3       // musicBarAmount.
+            WriteLine f,5       // soundBarAmount.
+            WriteLine f,0       // vsyncSetting.
+            WriteLine f,0       // limitFrameRateIndex.
         
-        For i=1 To 3
-            WriteLine f,i   // craftKeybind.
-        Next i
+            For i=1 To 3
+                WriteLine f,i   // craftKeybind.
+            Next i
         
-        For i=1 To 3
-            WriteLine f,i   // craftGamepad.
-        Next i
+            For i=1 To 3
+                WriteLine f,i   // craftGamepad.
+            Next i
  
-    CloseFile f
+        CloseFile f
+    EndIf
     
 EndIf
 

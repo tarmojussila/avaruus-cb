@@ -213,10 +213,12 @@ GetLauncherConfiguration:
         
         // If aspect ratio or screen mode in TXT-file is not an acceptable value.
         If launcherAspectRatio<0 Or launcherAspectRatio>7 Or launcherScreenMode<0 Or launcherScreenMode>2
-            f=OpenToWrite("Data\Launcher.dat")
-                WriteLine f,2 // Write default value (2 = 16:9).
-                WriteLine f,0 // Write default value.
-            CloseFile f
+            If IsDirectory("Data\Launcher.dat")=False Then
+                f=OpenToWrite("Data\Launcher.dat")
+                    WriteLine f,2 // Write default value (2 = 16:9).
+                    WriteLine f,0 // Write default value.
+                CloseFile f
+            EndIf
             launcherAspectRatio=2
             launcherScreenMode=0
         EndIf    
@@ -224,13 +226,15 @@ GetLauncherConfiguration:
     // If settings file doesn't exist (or it is a folder) create one.
     Else
     
-        f=OpenToWrite("Data\Launcher.dat") // Create settings file.
-            WriteLine f,2 // Write default value (2 = 16:9).
-            WriteLine f,0 // Write default value.
-            launcherAspectRatio=2
-            launcherScreenMode=0
-        CloseFile f
-        
+        If IsDirectory("Data\Launcher.dat")=False Then
+            f=OpenToWrite("Data\Launcher.dat") // Create settings file.
+                WriteLine f,2 // Write default value (2 = 16:9).
+                WriteLine f,0 // Write default value.
+            CloseFile f
+        EndIf
+        launcherAspectRatio=2
+        launcherScreenMode=0
+
     EndIf
     
     aspectSetting = launcherAspectRatio // Set initial value.
@@ -243,10 +247,12 @@ Return
 // =====================================================================================================================================================================================================
 SetLauncherConfiguration:
 
-    f=OpenToWrite("Data\Launcher.dat")
-        WriteLine f,aspectSetting // Save to file.
-        WriteLine f,screenSetting // Save to file.
-    CloseFile f
+    If IsDirectory("Data\Launcher.dat")=False Then
+        f=OpenToWrite("Data\Launcher.dat")
+            WriteLine f,aspectSetting // Save to file.
+            WriteLine f,screenSetting // Save to file.
+        CloseFile f
+    EndIf
     
     // Override exclusive fullscreen mode if window fullscreen mode active. Resize window to fullscreen.
     Gosub GetScreenOverrideSettings

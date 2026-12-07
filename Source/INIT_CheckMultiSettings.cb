@@ -159,27 +159,29 @@ If FileExists("Data\Multiplayer.dat")=True And IsDirectory("Data\Multiplayer.dat
 Else // If settings file doesn't exist (or it is a folder) create one.
 
     // Create settings file.
-    f=OpenToWrite("Data\Multiplayer.dat")
+    If IsDirectory("Data\Multiplayer.dat")=False Then
+        f=OpenToWrite("Data\Multiplayer.dat")
     
-        // Write default values in file.
-        For i=1 To 3
-            WriteLine f,randName(i)
-            WriteLine f,craftColor(i)
-        Next i
-        For i=1 To 18
-            WriteLine f,1
-        Next i
-        WriteLine f,3   // roundAmount.
-        WriteLine f,2   // playerAmount.
-        WriteLine f,100 // playerArmor.
-        WriteLine f,2   // playerSpeed.
-        WriteLine f,2   // playerDrag.
-        WriteLine f,2   // weaponAmmo.
-        WriteLine f,3   // weaponBarAmount.
-        WriteLine f,3   // toolBarAmount.
-        WriteLine f,3   // otherBarAmount.
+            // Write default values in file.
+            For i=1 To 3
+                WriteLine f,randName(i)
+                WriteLine f,craftColor(i)
+            Next i
+            For i=1 To 18
+                WriteLine f,1
+            Next i
+            WriteLine f,3   // roundAmount.
+            WriteLine f,2   // playerAmount.
+            WriteLine f,100 // playerArmor.
+            WriteLine f,2   // playerSpeed.
+            WriteLine f,2   // playerDrag.
+            WriteLine f,2   // weaponAmmo.
+            WriteLine f,3   // weaponBarAmount.
+            WriteLine f,3   // toolBarAmount.
+            WriteLine f,3   // otherBarAmount.
  
-    CloseFile f
+        CloseFile f
+    EndIf
     
     // Assign default values.
     For i=1 To 3

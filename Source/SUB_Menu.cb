@@ -818,36 +818,38 @@ SaveMultiplayerSettings:
     craftColor(1) = P1_craftFrame : craftColor(2) = P2_craftFrame : craftColor(3) = P3_craftFrame
     
     // Save multiplayer settings.
-    f=OpenToWrite("Data\Multiplayer.dat")
+    If IsDirectory("Data\Multiplayer.dat")=False Then
+        f=OpenToWrite("Data\Multiplayer.dat")
     
-        For i=1 To 3
-            WriteLine f,pNickName(i)
-            WriteLine f,craftColor(i)
-        Next i
+            For i=1 To 3
+                WriteLine f,pNickName(i)
+                WriteLine f,craftColor(i)
+            Next i
         
-        For i=1 To 6
-            WriteLine f,weaponActive(i)
-        Next i
+            For i=1 To 6
+                WriteLine f,weaponActive(i)
+            Next i
         
-        For i=1 To 6
-            WriteLine f,toolActive(i)
-        Next i
+            For i=1 To 6
+                WriteLine f,toolActive(i)
+            Next i
         
-        For i=1 To 6
-            WriteLine f,otherActive(i)
-        Next i
+            For i=1 To 6
+                WriteLine f,otherActive(i)
+            Next i
         
-        WriteLine f,roundAmount
-        WriteLine f,playerAmount
-        WriteLine f,playerArmor
-        WriteLine f,playerSpeed
-        WriteLine f,playerDrag
-        WriteLine f,weaponAmmo
-        WriteLine f,weaponBarAmount
-        WriteLine f,toolBarAmount
-        WriteLine f,otherBarAmount
+            WriteLine f,roundAmount
+            WriteLine f,playerAmount
+            WriteLine f,playerArmor
+            WriteLine f,playerSpeed
+            WriteLine f,playerDrag
+            WriteLine f,weaponAmmo
+            WriteLine f,weaponBarAmount
+            WriteLine f,toolBarAmount
+            WriteLine f,otherBarAmount
         
-    CloseFile f
+        CloseFile f
+    EndIf
 
 Return
 
@@ -857,24 +859,26 @@ Return
 SaveSettings:
 
     // Save settings.
-    f=OpenToWrite("Data\Settings.dat")
+    If IsDirectory("Data\Settings.dat")=False Then
+        f=OpenToWrite("Data\Settings.dat")
     
-        WriteLine f,musicEnabled
-        WriteLine f,soundEnabled
-        WriteLine f,musicBarAmount
-        WriteLine f,soundBarAmount
-        WriteLine f,vsyncSetting
-        WriteLine f,limitFrameRateIndex
+            WriteLine f,musicEnabled
+            WriteLine f,soundEnabled
+            WriteLine f,musicBarAmount
+            WriteLine f,soundBarAmount
+            WriteLine f,vsyncSetting
+            WriteLine f,limitFrameRateIndex
         
-        For i=1 To 3
-            WriteLine f,craftKeybind(i)
-        Next i
+            For i=1 To 3
+                WriteLine f,craftKeybind(i)
+            Next i
         
-        For i=1 To 3
-            WriteLine f,craftGamepad(i)
-        Next i
+            For i=1 To 3
+                WriteLine f,craftGamepad(i)
+            Next i
         
-    CloseFile f
+        CloseFile f
+    EndIf
 
 Return
 
