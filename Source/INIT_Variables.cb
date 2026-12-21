@@ -68,6 +68,7 @@ Dim isPointerMoving : isPointerMoving=False
 Dim isInputHit : isInputHit=False
 Dim wasGamepadInputHit : wasGamepadInputHit=False
 Dim pressed : pressed=Timer()
+Dim record : record=Timer()
 
 Dim arenaBorders : arenaBorders=False // FALSE = Fly-through borders. TRUE = Cannot cross borders.
 Dim craftCollision : craftCollision=ON // OFF = No craft collision. ON = Crafts collide with each other.
