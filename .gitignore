@@ -29,6 +29,7 @@ $RECYCLE.BIN/
 
 # Logs
 *.log
+*.txt
 
 ### AVARUUS ###
 # Save Data
