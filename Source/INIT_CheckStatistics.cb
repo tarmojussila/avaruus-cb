@@ -57,19 +57,8 @@ If FileExists("Data\Statistics.dat")=True And IsDirectory("Data\Statistics.dat")
     totalRoundsPlayed = Max(totalRoundsPlayed, 0)
     totalPlayTime = Max(totalPlayTime, 0)
 
-Else // If statistics file doesn't exist (or it is a folder) create one.
+Else // If statistics file doesn't exist (or it is a folder), start from zero.
 
-    // Create statistics file.
-    If IsDirectory("Data\Statistics.dat")=False Then
-        f=OpenToWrite("Data\Statistics.dat")
-    
-            // Write default values in file.
-            WriteLine f,0 // totalRoundsPlayed.
-            WriteLine f,0 // totalPlayTime.
- 
-        CloseFile f
-    EndIf
-    
     totalRoundsPlayed=0
     totalPlayTime=0
     
