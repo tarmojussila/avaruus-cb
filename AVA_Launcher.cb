@@ -203,40 +203,26 @@ End
 // =====================================================================================================================================================================================================
 GetLauncherConfiguration:
 
-    // Check if launcher configuration file exists.
+    // Default values (2 = 16:9, 0 = exclusive fullscreen), used when the configuration file is missing or has invalid values.
+    launcherAspectRatio=2
+    launcherScreenMode=0
+
+    // Read previous settings if the launcher configuration file exists.
     If FileExists("Data\Launcher.dat")=True And IsDirectory("Data\Launcher.dat")=False
-    
+
         f=OpenToRead("Data\Launcher.dat")
             launcherAspectRatio=ReadLine(f) // Read aspect ratio.
             launcherScreenMode=ReadLine(f) // Read screen mode.
         CloseFile f
-        
-        // If aspect ratio or screen mode in TXT-file is not an acceptable value.
+
+        // If aspect ratio or screen mode in the file is not an acceptable value, use the default values.
         If launcherAspectRatio<0 Or launcherAspectRatio>7 Or launcherScreenMode<0 Or launcherScreenMode>2
-            If IsDirectory("Data\Launcher.dat")=False Then
-                f=OpenToWrite("Data\Launcher.dat")
-                    WriteLine f,2 // Write default value (2 = 16:9).
-                    WriteLine f,0 // Write default value.
-                CloseFile f
-            EndIf
             launcherAspectRatio=2
             launcherScreenMode=0
-        EndIf    
-    
-    // If settings file doesn't exist (or it is a folder) create one.
-    Else
-    
-        If IsDirectory("Data\Launcher.dat")=False Then
-            f=OpenToWrite("Data\Launcher.dat") // Create settings file.
-                WriteLine f,2 // Write default value (2 = 16:9).
-                WriteLine f,0 // Write default value.
-            CloseFile f
         EndIf
-        launcherAspectRatio=2
-        launcherScreenMode=0
 
     EndIf
-    
+
     aspectSetting = launcherAspectRatio // Set initial value.
     screenSetting = launcherScreenMode // Set initial value.
 
@@ -247,11 +233,16 @@ Return
 // =====================================================================================================================================================================================================
 SetLauncherConfiguration:
 
-    If IsDirectory("Data\Launcher.dat")=False Then
-        f=OpenToWrite("Data\Launcher.dat")
-            WriteLine f,aspectSetting // Save to file.
-            WriteLine f,screenSetting // Save to file.
-        CloseFile f
+    // Save only when the settings differ from the previous ones (or the defaults).
+    If aspectSetting<>launcherAspectRatio Or screenSetting<>launcherScreenMode Then
+        If IsDirectory("Data\Launcher.dat")=False Then
+            f=OpenToWrite("Data\Launcher.dat")
+                WriteLine f,aspectSetting // Save to file.
+                WriteLine f,screenSetting // Save to file.
+            CloseFile f
+        EndIf
+        launcherAspectRatio=aspectSetting
+        launcherScreenMode=screenSetting
     EndIf
     
     // Override exclusive fullscreen mode if window fullscreen mode active. Resize window to fullscreen.
