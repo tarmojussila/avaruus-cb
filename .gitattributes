@@ -1,0 +1,13 @@
+# Windows line endings (CRLF) for all text files.
+* text=auto eol=crlf
+
+*.cb text eol=crlf
+*.md text eol=crlf
+.gitignore text eol=crlf
+.gitattributes text eol=crlf
+
+# Binary files
+*.png binary
+*.ogg binary
+*.ico binary
+*.dll binary
